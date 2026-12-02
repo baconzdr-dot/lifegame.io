@@ -55,7 +55,8 @@ function hasAch(id) { return state.achievements.includes(id); }
         achievements: [],
         completed: { regular: 0, common: 0, legendary: 0 },
         loginStreak: 0,
-        lastLoginDate: null
+        lastLoginDate: null,
+        gachaPity: 0,
       };
     }
 
