@@ -1550,7 +1550,7 @@ function rollGacha() {
   const pool = Object.keys(SHOP_ITEMS).filter(id => SHOP_ITEMS[id].rarity === rolledRarity);
   
   if (pool.length === 0) {
-    alert('В этой редкости пока нет предметов! Добавь их в constants.js');
+    alert('В этой редкости пока нет предметов! Ожидайте обнавления магазина!');
     return;
   }
 
