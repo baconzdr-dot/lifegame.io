@@ -1533,6 +1533,94 @@ function openDailyModal() {
   openModal('dailyModal');
 }
 
+// ===== ГАЧА =====
+function rollGacha() {
+  if (state.coins < GACHA_CONFIG.price) {
+    alert('Не хватает монет! Выполняй задания.');
+    return;
+  }
+
+  // Взвешенный рандом (60/30/10)
+  const rand = Math.random() * 100;
+  let rolledRarity = 'common';
+  if (rand >= 90) rolledRarity = 'legendary'; // 10%
+  else if (rand >= 60) rolledRarity = 'rare'; // 30%
+
+  // Ищем предметы этой редкости в магазине
+  const pool = Object.keys(SHOP_ITEMS).filter(id => SHOP_ITEMS[id].rarity === rolledRarity);
+  
+  if (pool.length === 0) {
+    alert('В этой редкости пока нет предметов! Добавь их в constants.js');
+    return;
+  }
+
+  // Выбираем случайный предмет из пула
+  const randomId = pool[Math.floor(Math.random() * pool.length)];
+  const item = SHOP_ITEMS[randomId];
+  const isDuplicate = state.owned.includes(randomId);
+
+  // Тратим монеты и выдаем награду
+  state.coins -= GACHA_CONFIG.price;
+  
+  if (isDuplicate) {
+    state.coins += GACHA_CONFIG.refund;
+    ding(); // Звук
+  } else {
+    state.owned.push(randomId);
+    fanfare(); // Торжественный звук
+    checkAchievements(); // Вдруг это был последний предмет для ачивки
+  }
+
+  // Обновляем UI
+  save();
+  renderCoins(true);
+  renderShop();
+  renderInventory();
+
+  // Показываем результат
+  showGachaResult(item, rolledRarity, isDuplicate);
+}
+
+function showGachaResult(item, rarity, isDuplicate) {
+  const title = document.getElementById('gachaResultTitle');
+  const card = document.getElementById('gachaItemCard');
+  
+  title.textContent = isDuplicate ? 'Дубликат!' : '✨ Поздравляем! ✨';
+
+  // Цвета для свечения
+  let glowColor = 'rgba(154, 160, 180, 0.3)'; // common
+  let borderColor = '#9aa0b4';
+  
+  if (rarity === 'rare') {
+    glowColor = 'rgba(34, 211, 238, 0.4)';
+    borderColor = '#22d3ee';
+  }
+  if (rarity === 'legendary') {
+    glowColor = 'rgba(245, 212, 122, 0.6)';
+    borderColor = 'var(--gold)';
+  }
+  
+  card.style.boxShadow = `0 0 30px ${glowColor}`;
+  card.style.border = `1px solid ${borderColor}`;
+
+  let rarText = rarity === 'legendary' ? 'Легендарное' : (rarity === 'rare' ? 'Редкое' : 'Обычное');
+  let rarColor = rarity === 'legendary' ? 'var(--gold)' : (rarity === 'rare' ? '#22d3ee' : '#9aa0b4');
+
+  card.innerHTML = `
+    <div style="font-size: 12px; text-transform: uppercase; font-weight: bold; color: ${rarColor};">${rarText}</div>
+    <div style="font-size: 20px; font-weight: bold; margin: 10px 0;">${item.name}</div>
+    <div style="font-size: 13px; opacity: 0.7;">${item.desc}</div>
+    ${isDuplicate ? `<div style="color: #ff6b6b; font-size: 14px; margin-top: 10px; font-weight: bold;">Возврат: +${GACHA_CONFIG.refund} 🪙</div>` : ''}
+  `;
+
+  document.getElementById('gachaCloseBtn').onclick = () => {
+    closeModal('gachaModal');
+    if (!isDuplicate) openInventory(); // Сразу открываем инвентарь, чтобы игрок увидел обновку
+  };
+
+  openModal('gachaModal');
+}
+
     // ===== Инициализация =====
     function init() {
       load();
