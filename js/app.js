@@ -1588,6 +1588,7 @@ function rollGacha() {
 
     if (rolledRarity === 'legendary') {
         state.gachaPity = 0;
+    }
 
   // Обновляем UI
   save();
