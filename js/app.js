@@ -111,6 +111,7 @@ function hasAch(id) { return state.achievements.includes(id); }
             parsed.achievements = parsed.achievements.filter(id => ACHIEVEMENTS.some(a => a.id === id));
             if (typeof parsed.loginStreak !=='number') parsed.loginStreak = 0;
             if (typeof parsed.lastLoginDate !== 'string') parsed.lastLoginDate = null;
+            if (typeof parsed.gachaPity !== 'number') parsed.gachaPity = 0;
             parsed.journal = parsed.journal.map(e =>
               typeof e === 'string' ? { t: e, c: '' } : { t: String(e.t || ''), c: e.c || '' }
             );
@@ -1548,11 +1549,17 @@ function rollGacha() {
     return;
   }
 
+  state.GachaPity++;
+        
   // Взвешенный рандом (60/30/10)
-  const rand = Math.random() * 100;
   let rolledRarity = 'common';
+  if (state.Gachapity >= GACHA_CONFIG.pityThreshold) {
+      rolledRarity = 'legendary';
+  } else {
+  const rand = Math.random() * 100;
   if (rand >= 90) rolledRarity = 'legendary'; // 10%
   else if (rand >= 60) rolledRarity = 'rare'; // 30%
+  }
 
   // Ищем предметы этой редкости в магазине
   const pool = Object.keys(SHOP_ITEMS).filter(id => SHOP_ITEMS[id].rarity === rolledRarity);
@@ -1572,20 +1579,21 @@ function rollGacha() {
   
   if (isDuplicate) {
     state.coins += GACHA_CONFIG.refund;
-    ding(); // Звук
+    ding();
   } else {
     state.owned.push(randomId);
-    fanfare(); // Торжественный звук
-    checkAchievements(); // Вдруг это был последний предмет для ачивки
+    fanfare(); 
+    checkAchievements(); 
   }
+
+    if (rolledRarity === 'legendary') {
+        state.gachaPity = 0;
 
   // Обновляем UI
   save();
   renderCoins(true);
   renderShop();
   renderInventory();
-
-  // Показываем результат
   showGachaResult(item, rolledRarity, isDuplicate);
 }
 
