@@ -135,6 +135,12 @@
         <div class="shop-coins"><span>🪙</span><span id="shopCoins">0</span></div>
         <button class="modal-close" id="shopClose" aria-label="Закрыть лавку">✕</button>
       </div>
+      <div class="gacha-section" style="background: rgba(0,0,0,0.4); border: 1px dashed var(--gold); border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+        <h3 style="margin-bottom: 0; color: var(--gold); text-align: center;">🎰 Сундук случайностей</h3>
+        <p style="font-size: 13px; text-align: center; opacity: 0.8; margin-bottom: 15px;">Проверь свою удачу!</p>
+        <button id="gachaBtn" class="buy-btn" style="width: 100%; font-size: 18px; padding: 12px; background: linear-gradient(135deg, #57431f, #332514); border: 1px solid var(--gold);">100 💰"</button>
+      </div>      
+         
       <div id="shopList"></div>
     </div>
   </div>
@@ -331,22 +337,24 @@
 <div id="dailyModal" class="modal hidden">
   <div class="modal-content daily-content">
     <button class="modal-close" id="dailyCloseBtn" aria-label="Закрыть">&times;</button>
-    
-    <h2 style="color: var(--gold); text-align: center; margin-top: 0; font-size: 26px;">Ежедневный вход</h2>
-    <p style="text-align: center; opacity: 0.8; margin-bottom: 20px; font-size: 14px;">
-      Заходи каждый день, чтобы получать больше монет!
-    </p>
-    
-    <!-- Сетка с днями -->
-    <div class="daily-grid" id="dailyGrid">
-      <!-- Сюда JS сгенерирует 7 блоков -->
-    </div>
-
-    <button id="claimDailyBtn" class="buy-btn" style="width: 100%; margin-top: 20px; font-size: 18px; padding: 12px; font-weight: bold;">
-      Забрать награду
-    </button>
+        <h2 style="color: var(--gold); text-align: center; margin-top: 0; font-size: 26px;">Ежедневный вход</h2>
+    <p style="text-align: center; opacity: 0.8; margin-bottom: 20px; font-size: 14px;">Заходи каждый день, чтобы получать больше монет!</p>
+        <div class="daily-grid" id="dailyGrid">
+      </div>
+    <button id="claimDailyBtn" class="buy-btn" style="width: 100%; margin-top: 20px; font-size: 18px; padding: 12px; font-weight: bold;">Забрать награду</button>
   </div>
 </div>
+
+        <!-- Модалка Гачи -->
+<div id="gachaModal" class="modal hidden">
+  <div class="modal-content" style="max-width: 350px; text-align: center;">
+     <h2 id="gachaResultTitle" style="color: var(--gold); text-align: center; margin-top: 0; font-size: 18px;">Вы получили</h2>
+    <div id="gachaItemCard" style="background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 20px; margin-top: 15px;  transition: all 0.3s;">
+     </div>
+    <button id="gachaCloseBtn" class="buy-btn" style="width: 100%; margin-top: 20px; font-size: 18px; padding: 12px; font-weight: bold;">Забрать</button>
+  </div>
+</div>
+        
 
   <script type="module" src="js/app.js" defer></script>
   <script> 
