@@ -391,6 +391,13 @@ function hasAch(id) { return state.achievements.includes(id); }
     }
 
     function renderShop() {
+
+      const gachaBtn = document.getElementById('gachaBtn');
+        if (gachaBtn) {
+            gachaBtn.disabled = state.coins < GACHA_CONFIG.price;
+            gachaBtn.style.opacity = state.coins < GACHA_CONFIG.price ? '0.5' : '1';
+        }
+        
       const container = document.getElementById('shopList');
       document.getElementById('shopCoins').textContent = state.coins;
       container.innerHTML = '';
@@ -1640,6 +1647,7 @@ function showGachaResult(item, rarity, isDuplicate) {
       });
 
       document.getElementById('shopBtn').addEventListener('click', openShop);
+      document.getElementById('gachaBtn').addEventListener('click', rollGacha);  
       document.getElementById('invBtn').addEventListener('click', openInventory);
       document.getElementById('achBtn').addEventListener('click', openAchievements);
       document.getElementById('introDoneBtn').addEventListener('click', () => closeModal('introModal'));
