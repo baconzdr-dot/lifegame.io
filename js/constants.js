@@ -93,6 +93,7 @@
 export const GACHA_CONFIG = {
     price: 100,
     refund: 50,
+    pityThreshold: 10,
 };
 
     
