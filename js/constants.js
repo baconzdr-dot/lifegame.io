@@ -90,6 +90,10 @@
       { id: 'shop-clear',       icon: '🛒', name: 'Закрытие магазина Санлайт',             desc: 'Выкупить все предметы в магазине', secret: true }
     ];
 
+export const GACHA_CONFIG = {
+    price: 100,
+    refund: 50,
+};
 
     
 
