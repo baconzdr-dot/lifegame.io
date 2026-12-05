@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lifegame-cache-v4.4.6'; // МЕНЯЙ ВЕРСИЮ ПРИ ОБНОВЛЕНИЯХ ДЛЯ ПРАВИЛЬНОГО ОТОБРАЖЕНИЯ
+const CACHE_NAME = 'lifegame-cache-v4.4.7'; // МЕНЯЙ ВЕРСИЮ ПРИ ОБНОВЛЕНИЯХ ДЛЯ ПРАВИЛЬНОГО ОТОБРАЖЕНИЯ
 const ASSETS = [
   './',
   './index.html',
