@@ -1325,7 +1325,7 @@ h1 {
   @media (max-width: 480px) {
     h1 { font-size: 1.25rem; margin-top: 16px; letter-spacing: 1px; }
 
-    .app { gap: 14px; padding: 0 8px; }
+    .app { width: 100%; max-width: 100vw; overflow-x: hidden; gap: 14px; padding: 0 8px; }
     .panel,
     .modal-card { 
       padding: 8px 12px;
