@@ -1297,7 +1297,12 @@ h1 {
     .col-left  { order: 3; }
     .col-left .panel { flex: 0 0 auto; }
 
-    .panel { padding: 12px; }
+    .panel,
+    .modal-card { 
+      padding: 8px 12px;
+      border-width: 20px; 
+      border-image-slice: 30 fill;
+      border-radius: 0; }
 
     .header-controls { position: static; text-align: center; margin-bottom: 12px; }
 
@@ -1321,7 +1326,12 @@ h1 {
     h1 { font-size: 1.25rem; margin-top: 16px; letter-spacing: 1px; }
 
     .app { gap: 14px; padding: 0 8px; }
-    .panel { padding: 10px; border-width: 1.5px; border-radius: 12px; }
+    .panel,
+    .modal-card { 
+      padding: 8px 12px;
+      border-width: 20px; 
+      border-image-slice: 30 fill;
+      border-radius: 0; }
     .panel h2 { font-size: .95rem; }
     .hint { font-size: .66rem; }
 
@@ -1357,7 +1367,7 @@ h1 {
     .hero-orb { width: 72px; height: 72px; }
     .hero-orb .lvl-value { font-size: 1.6rem; }
 
-    .modal-card { padding: 16px 14px; }
+  
     .shop-item { flex-wrap: wrap; }
     .buy-btn { flex: 1 1 auto; }
 
