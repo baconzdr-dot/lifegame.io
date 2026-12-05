@@ -822,29 +822,31 @@ h1 {
 
   /* ===== Модальные окна ===== */
   .modal {
-    border: 40px solid transparent;
-    padding: 20px;
-    border-image-source: url('../assets/modal-frame.png');
-    border-image-slice: 50 fill;
-    border-image-repeat: stretch;
-    background-color: rgba(18, 21, 38, 0.95);
-    bpx-shadow: 0 10px 30 px rgba(0, 0, 0, 0.8); 
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(5,3,2,.78); 
   }
   .modal.hidden { display: none; }
   .hidden { display: none; }
   .modal-card {
-    border: 2px solid var(--gold);
-    border-radius: 16px;
+    border: 40px solid transparent;
+    border-image-source: url('../assets/modal-frame.png');
+    border-image-slice: 50 fill;
+    border-image-repeat: stretch;
     padding: 20px 22px;
     max-width: 480px;
     width: 94%;
     max-height: 86vh;
     overflow-y: auto;
-    background:
-      linear-gradient(160deg, rgba(212,169,78,.09), transparent 60%),
-      var(--panel);
-    box-shadow: inset 0 0 40px var(--shadow-dark), 0 0 34px rgba(212,169,78,.3);
+    background-color: rgba(18, 21, 38, 0.95);
+    bpx-shadow: inset 0 10px 30 px rgba(0, 0, 0, 0.8); 
     animation: startIn .4s ease;
+    position: relative;
   }
   .modal-head {
     display: flex;
