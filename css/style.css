@@ -470,9 +470,19 @@ h1 {
     flex: 0 0 auto;
   }
   .coins .coin-icon {
-    font-size: 1.2rem;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
     filter: drop-shadow(0 0 4px rgba(245,212,122,.8));
   }
+  
+  .coin-btn img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
   .coins .coin-value {
     font-size: 1.05rem;
     color: var(--gold-bright);
