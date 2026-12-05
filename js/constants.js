@@ -96,5 +96,9 @@ export const GACHA_CONFIG = {
     pityThreshold: 10,
 };
 
+export const ICONS = {
+    coin: './assets/icon-coin.png'
+}
+
     
 
