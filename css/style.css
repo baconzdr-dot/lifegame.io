@@ -822,14 +822,13 @@ h1 {
 
   /* ===== Модальные окна ===== */
   .modal {
-    position: fixed;
-    inset: 0;
-    z-index: 70;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    background: rgba(5,3,2,.78);
+    border: 40px solid transparent;
+    padding: 20px;
+    border-image-source: url('../assets/modal-frame.png');
+    border-image-slice: 50 fill;
+    border-image-repeat: stretch;
+    background-color: rgba(18, 21, 38, 0.95);
+    bpx-shadow: 0 10px 30 px rgba(0, 0, 0, 0.8); 
   }
   .modal.hidden { display: none; }
   .hidden { display: none; }
