@@ -744,7 +744,10 @@ function hasAch(id) { return state.achievements.includes(id); }
 
     // ===== Монеты =====
     function renderCoins(bump) {
-    coinsValue.innerHTML = '<img src="${ICONS.coin}" style="width: 18px; height: 18px; vertical-align: text-bottom;"> ${ICONS.coin}';
+        const coinsValue = document.getElementById('CoinsValue');
+        const shopCoins = document.getElementById('shopCoins');
+        if (coinsValue) coinsValue.textContent = state.Coins;
+        if (shopCoins) shopCoins.textContent = state.Coins;
       }
 
     // ===== Строка характеристики/навыка =====
