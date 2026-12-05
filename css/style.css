@@ -1,7 +1,7 @@
   :root {
     --gold: #d4a94e;
     --gold-bright: #f5d47a;
-    --panel: #241a12;
+    --: #241a12;
     --ink: #e8d9b5;
     --cell-empty: #2a2014;
     --cell-fill: linear-gradient(180deg, #ffe9a8, #e0a92c);
@@ -70,12 +70,11 @@ h1 {
   }
 
   .panel {
-    border: 40px solid transparent;
-    border-image-source: url('../assets/-frame.png');
-    border-image-slice: 50 fill;
+    border: 12px solid transparent;
+    border-image-source: url('../assets/modal-frame.png');
+    border-image-slice: 35 fill;
     border-image-repeat: stretch;
-    padding: 15px 20px;
-    border-radius: 0;
+    padding: 10px;
     background: rgba(18, 21, 38, 0.95);
     box-shadow: inset 0 10px 30 px rgba(0, 0, 0, 0.8); 
   }
@@ -835,11 +834,11 @@ h1 {
   .modal.hidden { display: none; }
   .hidden { display: none; }
   .modal-card {
-    border: 40px solid transparent;
+    border: 15px solid transparent;
     border-image-source: url('../assets/modal-frame.png');
-    border-image-slice: 50 fill;
+    border-image-slice: 35 fill;
     border-image-repeat: stretch;
-    padding: 20px 22px;
+    padding: 10px 15px;
     max-width: 480px;
     width: 94%;
     max-height: 86vh;
@@ -1396,7 +1395,7 @@ h1 {
 
 /* ===== Само окно меню (Подложка окна) ===== */
 #menuModal .modal-content {
-  background: var(--panel, #1e222a); /* Используем твой цвет панели */
+  background: var(--, #1e222a); /* Используем твой цвет панели */
   border: 2px solid var(--gold, #d4a94e); /* Золотая рамка в стиле игры */
   border-radius: 16px; /* Скругленные углы */
   padding: 30px 25px;
