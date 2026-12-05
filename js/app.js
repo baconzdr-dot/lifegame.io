@@ -746,7 +746,6 @@ function hasAch(id) { return state.achievements.includes(id); }
     function renderCoins(bump) {
     coinsValue.innerHTML = '<img src="${ICONS.coin}" style="width: 18px; height: 18px; vertical-align: text-bottom;"> ${ICONS.coin}';
       }
-    }
 
     // ===== Строка характеристики/навыка =====
     function buildStatRow(item, pulseKey, onDelete) {
