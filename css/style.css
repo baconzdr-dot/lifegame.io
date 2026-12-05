@@ -70,7 +70,7 @@ h1 {
   }
 
   .panel {
-    border: 20px solid transparent;
+    border: 40px solid transparent;
     border-image-source: url('../assets/-frame.png');
     border-image-slice: 50 fill;
     border-image-repeat: stretch;
