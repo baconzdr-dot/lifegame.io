@@ -1456,3 +1456,11 @@ h1 {
   margin-right: 8px;
   object-fit: contain;
 }
+
+.coin-mini {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 2px;
+  object-fit: contain;
+}
