@@ -440,7 +440,7 @@ function hasAch(id) { return state.achievements.includes(id); }
           } else {
             const btn = document.createElement('button');
             btn.className = 'buy-btn';
-            btn.textContent = `Купить · ${item.price} 🪙`;
+            btn.textContent = `Купить · ${item.price} <img src="assets/icon-coin.png" class="coin-mini" style=" width: 18 px; height: 18px;  vertical-align: text-bottom;">`;
             btn.disabled = state.coins < item.price;
             btn.title = state.coins < item.price ? 'Не хватает монет' : 'Купить';
             btn.addEventListener('click', () => buyItem(id));
@@ -526,7 +526,7 @@ function hasAch(id) { return state.achievements.includes(id); }
         nm.textContent = a.name;
         const ds = document.createElement('div');
         ds.className = 'si-desc';
-        ds.textContent = (unlocked ? a.desc : 'Условие: ' + a.desc) + ` · Награда: ${ACH_REWARD} <img src="assets/icon-coin.png" class="coin-mini" style="width: 18px; height: 18px;  vertical-align: text-bottom;">`;
+        ds.textContent = (unlocked ? a.desc : 'Условие: ' + a.desc) + ` · Награда: ${ACH_REWARD} <img src="assets/icon-coin.png" class="coin-mini">`;
         info.append(nm, ds);
         row.appendChild(info);
 
@@ -718,8 +718,8 @@ function hasAch(id) { return state.achievements.includes(id); }
 
     // ===== Счётчик выполненных заданий =====
     const COUNTER_DEFS = [
-      { key: 'regular',   icon: '🔁', label: 'Регулярные' },
-      { key: 'common',    icon: '⭐', label: 'Обычные' },
+      { key: 'regular',   icon: '🔁', label: 'Обычные' },
+      { key: 'common',    icon: '⭐', label: 'Особые' },
       { key: 'legendary', icon: '👑', label: 'Легендарные' }
     ];
 
@@ -815,7 +815,7 @@ function hasAch(id) { return state.achievements.includes(id); }
       container.innerHTML = '';
 
       if (!state.skills.length) {
-        container.innerHTML = '<div class="empty-note">Гримуар пуст. Впиши первый навык!</div>';
+        container.innerHTML = '<div class="empty-note">Впиши первый навык!</div>';
         return;
       }
 
@@ -1124,7 +1124,7 @@ function hasAch(id) { return state.achievements.includes(id); }
       const del = document.createElement('button');
       del.className = 'q-del';
       del.textContent = '✕';
-      del.title = 'Убрать задание из свитка';
+      del.title = 'Убрать задание';
       del.setAttribute('aria-label', 'Убрать задание: ' + q.text);
       del.addEventListener('click', () => {
         state.quests = state.quests.filter(x => x.id !== q.id);
@@ -1141,7 +1141,7 @@ function hasAch(id) { return state.achievements.includes(id); }
       container.innerHTML = '';
 
       if (!state.quests.length) {
-        container.innerHTML = '<div class="empty-note">Свиток пуст. Начертай первое задание!</div>';
+        container.innerHTML = '<div class="empty-note">Начертай первое задание!</div>';
         return;
       }
 
