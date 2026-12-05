@@ -70,9 +70,9 @@ h1 {
   }
 
   .panel {
-    border: 12px solid transparent;
+    border: 20px solid transparent;
     border-image-source: url('../assets/modal-frame.png');
-    border-image-slice: 15 fill;
+    border-image-slice: 30 fill;
     border-image-repeat: stretch;
     padding: 10px;
     background: rgba(18, 21, 38, 0.95);
@@ -835,9 +835,9 @@ h1 {
   .modal.hidden { display: none; }
   .hidden { display: none; }
   .modal-card {
-    border: 15px solid transparent;
+    border: 20px solid transparent;
     border-image-source: url('../assets/modal-frame.png');
-    border-image-slice: 35 fill;
+    border-image-slice: 30 fill;
     border-image-repeat: stretch;
     padding: 10px 15px;
     max-width: 480px;
