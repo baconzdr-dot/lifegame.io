@@ -7,7 +7,9 @@ const ASSETS = [
   './js/app.js',
   './js/constants.js',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/icon-coin.png,
+  './assets/icon-inv.png,
 ];
 
 self.addEventListener ('install', (e) => {
