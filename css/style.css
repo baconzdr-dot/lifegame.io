@@ -1450,10 +1450,10 @@ h1 {
 
 /* ===== Иконки ===== */
 .ui-icon {
-  width: 32px;
-  height: 32px;
+  width: 16px;
+  height: 16px;
   vertical-align: middle;
-  margin-right: 8px;
+  margin-right: 2px;
   object-fit: contain;
 }
 
