@@ -22,13 +22,13 @@
         <img id="startImg" alt="Портрет героя" style="display:none" />
         <div class="portrait-placeholder" id="startPlaceholder">
           <span>🧝</span>
-          <div class="ph-hint">Облик героя</div>
+          <div class="ph-hint">Нажмите, чтобы поменять аватар</div>
         </div>
       </div>
       <input type="file" id="startPortraitInput" accept="image/*" style="display:none" />
       <input type="text" id="startNameInput" class="start-name-input" placeholder="Начертай имя героя…" maxlength="20" />
-      <button class="start-btn" id="startBtn">✦ Начать путь ✦</button>
-      <div class="start-hint">Имя запечатается навеки — выбирай с умом, странник.</div>
+      <button class="start-btn" id="startBtn">✦ Начать ✦</button>
+      <div class="start-hint">Ваше имя будет записано</div>
     </div>
   </div>
 
@@ -44,17 +44,17 @@
     <!-- ЛЕВАЯ ЧАСТЬ: характеристики + навыки -->
     <div class="col-left">
       <section class="panel">
-        <h2>Кузня характеристик</h2>
-        <p class="hint">Каждые 10 очков куют новый уровень. Растут только от заданий.</p>
+        <h2>Характеристики</h2>
+        <p class="hint">Каждые 10 очков дают новый уровень. Очки растут от заданий.</p>
         <div id="stats"></div>
       </section>
 
       <section class="panel">
-        <h2>Гримуар навыков</h2>
-        <p class="hint">Навык кует уровень так же: каждые 10 очков. Очки дают задания.</p>
+        <h2>Навыки</h2>
+        <p class="hint">Каждые 10 очков дают новый уровень. Очки растут от заданий.</p>
         <div class="maker">
           <input type="text" id="skillText" placeholder="Начертай навык…" maxlength="30" />
-          <button class="forge-btn" id="addSkillBtn" style="width:100%">✒ Вписать в гримуар</button>
+          <button class="forge-btn" id="addSkillBtn" style="width:100%">✒ Вписать</button>
         </div>
         <div id="skills"></div>
       </section>
@@ -67,7 +67,7 @@
           <span class="lvl-label">уровень</span>
           <span class="lvl-value" id="heroLevelValue">1</span>
         </div>
-        <div class="hero-label">Уровень героя</div>
+        <div class="hero-label">Ваш уровень</div>
         <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
         <div class="xp-text" id="xpText">Опыт: 0 / 100</div>
       </div>
@@ -83,9 +83,9 @@
           <img id="portraitImg" alt="Портрет героя" style="display:none" />
           <div class="portrait-placeholder" id="portraitPlaceholder">
             <span>🧝</span>
-            <span class="ph-hint">Облик героя</span>
+            <span class="ph-hint">Нажмите, чтобы поменять ваш аватар</span>
           </div>
-          <div class="portrait-overlay">Сменить облик</div>
+          <div class="portrait-overlay">Сменить аватар</div>
         </div>
         <input type="file" id="portraitInput" accept="image/*" style="display:none" />
         <div class="portrait-name" id="heroNameDisplay"></div>
@@ -97,25 +97,25 @@
             <img src="assets/icon-coin.png" alt="Монеты" class="coin-icon">
             <span class="coin-value" id="coinsValue">0</span>
           </div>
-          <button id="shopBtn" class="icon-btn" title="Лавка чудес" aria-label="Открыть лавку">🛒</button>
+          <button id="shopBtn" class="icon-btn" title="Магазин" aria-label="Открыть лавку">🛒</button>
           <button id="invBtn" class="icon-btn"> <img src="assets/icon-inv.png" class="ui-icon" title="Инвентарь" aria-label="Открыть инвентарь"> </button>
         </div>
       </div>
 
-      <h2>Свиток заданий</h2>
+      <h2>Задания</h2>
       <div class="maker">
         <input type="text" id="questText" placeholder="Начертай задание…" maxlength="80" />
         <div class="row">
           <select id="questStat" aria-label="Характеристика задания"></select>
           <select id="questRarity" aria-label="Редкость задания">
-            <option value="regular">Обычное — 10 опыта, 1 очко</option>
-            <option value="common">Особое — 30 опыта, 3 очка</option>
-            <option value="legendary">Легендарное — 100 опыта, 10 очков</option>
+            <option value="regular">Обычное — 10 опыта, 1 очко навыка</option>
+            <option value="common">Особое — 30 опыта, 3 очка навыка</option>
+            <option value="legendary">Легендарное — 100 опыта, 10 очков навыка</option>
           </select>
         </div>
         <div class="row">
           <select id="questSkill" aria-label="Связанный навык"></select>
-          <button class="forge-btn" id="addQuestBtn">✒ Вписать в свиток</button>
+          <button class="forge-btn" id="addQuestBtn">✒ Вписать</button>
         </div>
       </div>
       <div class="quest-list" id="questList"></div>
@@ -128,15 +128,15 @@
   </div>
 
   <!-- ЛАВКА -->
-  <div id="shopModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Лавка чудес">
+  <div id="shopModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Магазин">
     <div class="modal-card">
       <div class="modal-head">
-        <h2>🛒 Лавка чудес</h2>
+        <h2>🛒 Магазин</h2>
         <div class="shop-coins"><img src="assets/icon-coin.png" class="coin-mini" style="width: 18px; height: 18px;  vertical-align: text-bottom;"><span id="shopCoins">0</span></div>
-        <button class="modal-close" id="shopClose" aria-label="Закрыть лавку">✕</button>
+        <button class="modal-close" id="shopClose" aria-label="Закрыть магазин">✕</button>
       </div>
       <div class="gacha-section" style="background: rgba(0,0,0,0.4); border: 1px dashed var(--gold); border-radius: 12px; padding: 15px; margin-bottom: 20px;">
-        <h3 style="margin-bottom: 0; color: var(--gold); text-align: center;">🎰 Сундук случайностей</h3>
+        <h3 style="margin-bottom: 0; color: var(--gold); text-align: center;">🎰 Автомат дофаминового азарта</h3>
         <p style="font-size: 13px; text-align: center; opacity: 0.8; margin-bottom: 15px;">Проверь свою удачу!</p>
         <button id="gachaBtn" class="buy-btn" style="width: 100%; font-size: 18px; padding: 12px; background: linear-gradient(135deg, #57431f, #332514); border: 1px solid var(--gold);">100 <img src="assets/icon-coin.png" class="coin-mini" style="width: 18px; height: 18px;  vertical-align: text-bottom;"></button>
       </div>      
@@ -178,17 +178,17 @@
       <div class="intro-step">
         <div class="intro-num">1</div>
         <div class="intro-body">
-          <div class="intro-title">Свиток заданий</div>
+          <div class="intro-title">Задания</div>
           <p class="intro-text">Прописывайте или выбирайте ваши задания. Задания делятся на три категории:</p>
           <div class="mock" aria-hidden="true">
-            <div class="mock-input">Начертай задание…</div>
+            <div class="mock-input">Напиши задание</div>
             <div class="mock-row">
               <span class="mock-select">Сила</span>
-              <span class="mock-select">Регулярное — 10 опыта, 1 очко</span>
+              <span class="mock-select">Обычное — 10 опыта, 1 очко навыка</span>
             </div>
             <div class="mock-row">
               <span class="mock-select">Навык: никакой</span>
-              <span class="mock-btn">✒ Вписать в свиток</span>
+              <span class="mock-btn">✒ Вписать</span>
             </div>
           </div>
           <div class="mock-badges">
@@ -202,13 +202,13 @@
       <div class="intro-step">
         <div class="intro-num">2</div>
         <div class="intro-body">
-          <div class="intro-title">Гримуар навыков</div>
-          <p class="intro-text">К заданиям можно привязать навыки, которые качаются при их выполнении. Для этого их нужно сперва прописать в гримуаре.</p>
+          <div class="intro-title">Навыки</div>
+          <p class="intro-text">К заданиям можно привязать навыки, которые качаются при их выполнении. Для этого их нужно сперва прописать их.</p>
           <div class="mock" aria-hidden="true">
-            <div class="mock-input">Начертай навык…</div>
+            <div class="mock-input">Напиши навык</div>
             <div class="mock-row">
-              <span class="mock-select" style="flex:1">Навык: фехтование</span>
-              <span class="mock-btn">✒ Вписать в гримуар</span>
+              <span class="mock-select" style="flex:1">Навык: кулинария</span>
+              <span class="mock-btn">✒ Вписать</span>
             </div>
           </div>
         </div>
@@ -217,8 +217,8 @@
       <div class="intro-step">
         <div class="intro-num">3</div>
         <div class="intro-body">
-          <div class="intro-title">Кузня характеристик</div>
-          <p class="intro-text">Сила, выносливость, интеллект, ловкость, харизма и телосложение — прокачивайте их, выполняя задания, и наблюдайте, как идёт ваше развитие на «паутинке».</p>
+          <div class="intro-title">Характеристики</div>
+          <p class="intro-text">Сила, выносливость, интеллект, ловкость, харизма и телосложение — прокачивай их, выполняя задания, и наблюдай, как идёт твое развитие.</p>
           <canvas id="introRadar" class="mock-radar" width="220" height="220" aria-hidden="true"></canvas>
           <div class="mock" aria-hidden="true">
             <div class="stat-row">
@@ -237,8 +237,8 @@
       <div class="intro-step">
         <div class="intro-num">4</div>
         <div class="intro-body">
-          <div class="intro-title">Лавка чудес</div>
-          <p class="intro-text">Задания дают монеты, их количество сравнимо с получаемым опытом. Вы можете потратить их в Магазине на обновление вида вашей страницы: фоны, рамки и темы.</p>
+          <div class="intro-title">Магазин</div>
+          <p class="intro-text">Задания дают монеты, их количество сравнимо с получаемым опытом. Ты можешь потратить их в Магазине на обновление вида вашей страницы.</p>
           <div class="mock" aria-hidden="true">
             <div class="mock-coins"><span>120</span><img src="assets/icon-coin.png" class="coin-mini" style="width: 18px; height: 18px;  vertical-align: text-bottom;"></div>
             <div class="shop-item">
@@ -279,7 +279,7 @@
         <button class="modal-close" id="devClose" aria-label="Закрыть режим разработчика">✕</button>
       </div>
       <div id="devLock">
-        <input type="password" id="devPass" placeholder="Пароль…" autocomplete="off" />
+        <input type="password" id="devPass" placeholder="Введи пароль" autocomplete="on" />
         <button class="forge-btn" id="devUnlock" style="width:100%">Войти</button>
       </div>
       <div id="devPanel" class="hidden">
@@ -291,7 +291,7 @@
           </div>
         </div>
         <div class="dev-block">
-          <div class="dev-label">🧭 Уровень героя</div>
+          <div class="dev-label">🧭 Уровень </div>
           <div class="dev-row">
             <input type="number" id="devLevel" class="dev-input" value="1" min="1" max="500" />
             <button class="forge-btn" id="devAddLevel">Прибавить</button>
@@ -328,7 +328,7 @@
         <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
           <button id="helpBtn" class="buy-btn">📖 Инструкция</button>
           <button id="devBtn" class="buy-btn" style="background: #332514;">🛠 Режим разработчика</button>
-          <button id="resetBtn" class="buy-btn" style="background: #5a1a1a;">🗑 Обнулить весь прогресс</button>
+          <button id="resetBtn" class="buy-btn" style="background: #5a1a1a;">🗑 Обнуление прогресса</button>
         </div>
       </div>
     </div>
@@ -338,7 +338,7 @@
   <div class="modal-content daily-content">
     <button class="modal-close" id="dailyCloseBtn" aria-label="Закрыть">&times;</button>
         <h2 style="color: var(--gold); text-align: center; margin-top: 0; font-size: 26px;">Ежедневный вход</h2>
-    <p style="text-align: center; opacity: 0.8; margin-bottom: 20px; font-size: 14px;">Заходи каждый день, чтобы получать больше монет!</p>
+    <p style="text-align: center; opacity: 0.8; margin-bottom: 20px; font-size: 14px;">Заходи каждый день, чтобы получить больше монет!</p>
         <div class="daily-grid" id="dailyGrid">
       </div>
     <button id="claimDailyBtn" class="buy-btn" style="width: 100%; margin-top: 20px; font-size: 18px; padding: 12px; font-weight: bold;">Забрать награду</button>
