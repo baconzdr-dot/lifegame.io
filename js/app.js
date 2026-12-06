@@ -440,7 +440,7 @@ function hasAch(id) { return state.achievements.includes(id); }
           } else {
             const btn = document.createElement('button');
             btn.className = 'buy-btn';
-            btn.textContent = `Купить · ${item.price} <img src="assets/icon-coin.png" class="coin-mini" style=" width: 18 px; height: 18px;  vertical-align: text-bottom;">`;
+            btn.textContent = `Купить ·' ${item.price} <img src="assets/icon-coin.png" class="coin-mini" style=" width: 18 px; height: 18px;  vertical-align: text-bottom;">;
             btn.disabled = state.coins < item.price;
             btn.title = state.coins < item.price ? 'Не хватает монет' : 'Купить';
             btn.addEventListener('click', () => buyItem(id));
