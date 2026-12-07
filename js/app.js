@@ -221,7 +221,7 @@ function hasAch(id) { return state.achievements.includes(id); }
       ul.innerHTML = '';
       if (!state.journal.length) {
         const li = document.createElement('li');
-        li.textContent = 'Летопись ждёт первого деяния этого дня…';
+        li.textContent = 'Журнал ожидает ваших действий';
         li.style.opacity = '.5';
         li.style.fontStyle = 'italic';
         ul.appendChild(li);
@@ -440,7 +440,7 @@ function hasAch(id) { return state.achievements.includes(id); }
           } else {
             const btn = document.createElement('button');
             btn.className = 'buy-btn';
-            btn.textContent = `Купить ·' ${item.price} <img src="assets/icon-coin.png" class="coin-mini" style=" width: 18 px; height: 18px;  vertical-align: text-bottom;">;
+            nm.innerHTML = `Купить ·' ${item.price} <img src="assets/icon-coin.png" class="coin-mini" style=" width: 18 px; height: 18px;  vertical-align: text-bottom;">;
             btn.disabled = state.coins < item.price;
             btn.title = state.coins < item.price ? 'Не хватает монет' : 'Купить';
             btn.addEventListener('click', () => buyItem(id));
@@ -526,7 +526,7 @@ function hasAch(id) { return state.achievements.includes(id); }
         nm.textContent = a.name;
         const ds = document.createElement('div');
         ds.className = 'si-desc';
-        ds.textContent = (unlocked ? a.desc : 'Условие: ' + a.desc) + ` · Награда: ${ACH_REWARD} <img src="assets/icon-coin.png" class="coin-mini">`;
+        nm.innerHTML = (unlocked ? a.desc : 'Условие: ' + a.desc) + ` · Награда: ${ACH_REWARD} <img src="assets/icon-coin.png" class="coin-mini">`;
         info.append(nm, ds);
         row.appendChild(info);
 
@@ -567,7 +567,7 @@ function hasAch(id) { return state.achievements.includes(id); }
         rw.className = 'ach-desc';
         rw.style.color = 'var(--gold-bright)';
         rw.style.fontWeight = 'bold';
-        rw.textContent = `Награда: +${reward} 🪙`;
+        nm.innerHTML = `Награда: +${reward} <img src="assets/icon-coin.png" class="coin-mini">`;
         info.append(rw);
       }
 
@@ -815,7 +815,7 @@ function hasAch(id) { return state.achievements.includes(id); }
       container.innerHTML = '';
 
       if (!state.skills.length) {
-        container.innerHTML = '<div class="empty-note">Впиши первый навык!</div>';
+        container.innerHTML = '<div class="empty-note">Впиши навыки</div>';
         return;
       }
 
@@ -1141,7 +1141,7 @@ function hasAch(id) { return state.achievements.includes(id); }
       container.innerHTML = '';
 
       if (!state.quests.length) {
-        container.innerHTML = '<div class="empty-note">Начертай первое задание!</div>';
+        container.innerHTML = '<div class="empty-note">Напиши задание</div>';
         return;
       }
 
@@ -1688,7 +1688,7 @@ function showGachaResult(item, rarity, isDuplicate) {
       checkAchievements();
 
       // Таймеры меняются раз в минуту — тикаем раз в минуту, а не каждую секунду
-      setInterval(tick, 60000);
+      setInterval(tick, 20000);
       // Возврат на вкладку: сразу обновляем таймеры и радар
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
