@@ -531,7 +531,7 @@ function hasAch(id) { return state.achievements.includes(id); }
         row.appendChild(info);
 
         container.appendChild(row);
-      });
+      }};
 
       if (ACHIEVEMENTS.some(a => a.secret && !state.achievements.includes(a.id))) {
         const note = document.createElement('div');
