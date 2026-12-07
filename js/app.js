@@ -526,7 +526,7 @@ function hasAch(id) { return state.achievements.includes(id); }
         nm.textContent = a.name;
         const ds = document.createElement('div');
         ds.className = 'si-desc';
-        nm.innerHTML = (unlocked ? a.desc : 'Условие: ' + a.desc) + `.Награда ${ACH_REWARD} <img src="assets/icon-coin.png" class="coin-mini">`;
+        nm.innerHTML = (unlocked ? a.desc : 'Условие: ' + a.desc) + `.Награда: + ACH_REWARD + <img src="assets/icon-coin.png" class="coin-mini">`;
         info.append(nm, ds);
         row.appendChild(info);
 
