@@ -526,7 +526,7 @@ function hasAch(id) { return state.achievements.includes(id); }
         nm.textContent = a.name;
         const ds = document.createElement('div');
         ds.className = 'si-desc';
-        nm.innerHTML = (unlocked ? a.desc : 'Условие: ' + a.desc) + ` · Награда: ${ACH_REWARD} <img src="assets/icon-coin.png" class="coin-mini">`;
+        ds.innerHTML = (unlocked ? a.desc : 'Условие: ' + a.desc) + ` · Награда: ${ACH_REWARD} <img src="assets/icon-coin.png" class="coin-mini">`;
         info.append(nm, ds);
         row.appendChild(info);
 
@@ -536,7 +536,7 @@ function hasAch(id) { return state.achievements.includes(id); }
       if (ACHIEVEMENTS.some(a => a.secret && !state.achievements.includes(a.id))) {
         const note = document.createElement('div');
         note.className = 'empty-note';
-        note.textContent = 'В летописи есть и тайные деяния — узнаешь о них, когда совершишь.';
+        note.textContent = 'В игре есть секретные достиежния — узнаешь о них, когда совершишь.';
         container.appendChild(note);
       }
     }
@@ -567,7 +567,7 @@ function hasAch(id) { return state.achievements.includes(id); }
         rw.className = 'ach-desc';
         rw.style.color = 'var(--gold-bright)';
         rw.style.fontWeight = 'bold';
-        nm.innerHTML = `Награда: +${reward} <img src="assets/icon-coin.png" class="coin-mini">`;
+        ds.innerHTML = `Награда: +${reward} <img src="assets/icon-coin.png" class="coin-mini">`;
         info.append(rw);
       }
 
@@ -1496,7 +1496,7 @@ function openDailyModal() {
 
     div.innerHTML = `
       <div class="day-label">День ${dayNum}${dayNum === 7 ? ' + бонус' : ''}</div>
-      <div class="day-reward">${reward} <img src="assets/icon-coin.png" class="coin-mini" style="width: 18px; height: 18px;  vertical-align: text-bottom;"></div>
+      <div class="day-reward">${reward} <img src="assets/icon-coin.png" class="coin-mini"></div>
     `;
     grid.appendChild(div);
   });
@@ -1623,7 +1623,7 @@ function showGachaResult(item, rarity, isDuplicate) {
     <div style="font-size: 12px; text-transform: uppercase; font-weight: bold; color: ${rarColor};">${rarText}</div>
     <div style="font-size: 20px; font-weight: bold; margin: 10px 0;">${item.name}</div>
     <div style="font-size: 13px; opacity: 0.7;">${item.desc}</div>
-    ${isDuplicate ? `<div style="color: #ff6b6b; font-size: 14px; margin-top: 10px; font-weight: bold;">Возврат: +${GACHA_CONFIG.refund} <img src="assets/icon-coin.png" class="coin-mini" style="width: 18px; height: 18px;  vertical-align: text-bottom;"></div>` : ''}
+    ${isDuplicate ? `<div style="color: #ff6b6b; font-size: 14px; margin-top: 10px; font-weight: bold;">Возврат: +${GACHA_CONFIG.refund} <img src="assets/icon-coin.png" class="coin-mini"></div>` : ''}
   `;
 
   document.getElementById('gachaCloseBtn').onclick = () => {
