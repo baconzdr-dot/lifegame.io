@@ -538,8 +538,8 @@ function hasAch(id) { return state.achievements.includes(id); }
         note.className = 'empty-note';
         note.textContent = 'В игре есть секретные достиежния — узнаешь о них, когда совершишь.';
         container.appendChild(note);
-      }
-    }
+      };
+    })
 
     function showToast(ach, reward) {
       const el = document.createElement('div');
